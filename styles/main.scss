@@ -1,0 +1,373 @@
+// Variables
+$color-yellow: #FFE071;
+$color-red: #EF3124;
+$color-dark: #1E212C;
+$color-light-gray: #787A80;
+$color-white: #FFFFFF;
+$color-gray-bg: #F4F5F7;
+$color-marketing: #03CEA4;
+$color-management: #5A87FC;
+$color-hr: #F89828;
+$color-design: #F52F6E;
+$color-development: #7772FF;
+
+$font-family: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+@mixin fluid-font($min-size, $max-size, $min-width: 320, $max-width: 1920) {
+  font-size: clamp(#{$min-size}px, #{$min-size}px + (#{$max-size} - #{$min-size}) * ((100vw - #{$min-width}px) / (#{$max-width} - #{$min-width})), #{$max-size}px);
+}
+
+@mixin fluid-padding($min-padding, $max-padding, $min-width: 320, $max-width: 1920) {
+  padding-left: clamp(#{$min-padding}px, #{$min-padding}px + (#{$max-padding} - #{$min-padding}) * ((100vw - #{$min-width}px) / (#{$max-width} - #{$min-width})), #{$max-padding}px);
+  padding-right: clamp(#{$min-padding}px, #{$min-padding}px + (#{$max-padding} - #{$min-padding}) * ((100vw - #{$min-width}px) / (#{$max-width} - #{$min-width})), #{$max-padding}px);
+}
+
+@mixin fluid-gap($min-gap, $max-gap, $min-width: 320, $max-width: 1920) {
+  gap: clamp(#{$min-gap}px, #{$min-gap}px + (#{$max-gap} - #{$min-gap}) * ((100vw - #{$min-width}px) / (#{$max-width} - #{$min-width})), #{$max-gap}px);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: $font-family;
+  color: $color-dark;
+  background-color: $color-white;
+  line-height: 1.6;
+}
+
+.page {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: clamp(100px, 15vw, 300px);
+    height: clamp(100px, 15vw, 300px);
+    background-image: radial-gradient(circle, $color-yellow 2px, transparent 2px);
+    background-size: 20px 20px;
+    opacity: 0.3;
+    z-index: 0;
+    pointer-events: none;
+  }
+  
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 20%;
+    width: clamp(50px, 8vw, 150px);
+    height: clamp(200px, 30vw, 400px);
+    background: linear-gradient(135deg, transparent 0%, transparent 40%, $color-yellow 40%, $color-yellow 60%, transparent 60%);
+    opacity: 0.2;
+    z-index: 0;
+    pointer-events: none;
+    transform: rotate(-45deg);
+  }
+}
+
+.header {
+  position: relative;
+  z-index: 1;
+  padding-top: clamp(20px, 5vw, 80px);
+  padding-bottom: clamp(20px, 3vw, 50px);
+  
+  &__container {
+    @include fluid-padding(16, 120);
+    max-width: 1920px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  
+  &__subtitle {
+    @include fluid-font(12, 16);
+    color: $color-light-gray;
+    margin-bottom: clamp(8px, 1vw, 16px);
+    font-weight: 400;
+  }
+  
+  &__title {
+    @include fluid-font(28, 46);
+    font-weight: 900;
+    color: $color-dark;
+    line-height: 1.3;
+  }
+}
+
+.main {
+  position: relative;
+  z-index: 1;
+  
+  &__container {
+    @include fluid-padding(16, 120);
+    max-width: 1920px;
+    margin: 0 auto;
+    padding-bottom: clamp(40px, 6vw, 100px);
+  }
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  @include fluid-gap(16, 32);
+  margin-bottom: clamp(30px, 5vw, 60px);
+  
+  &__nav {
+    display: flex;
+    flex-wrap: wrap;
+    @include fluid-gap(8, 24);
+  }
+  
+  &__button {
+    position: relative;
+    background: none;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    @include fluid-font(14, 16);
+    font-weight: 700;
+    color: rgba($color-dark, 0.6);
+    cursor: pointer;
+    padding: clamp(8px, 1vw, 12px) clamp(12px, 1.5vw, 20px);
+    transition: all 0.3s ease;
+    font-family: $font-family;
+    
+    &:hover {
+      background-color: rgba($color-red, 0.05);
+      color: rgba($color-dark, 0.8);
+    }
+    
+    &_active {
+      border-color: $color-red;
+      color: $color-red;
+      background-color: transparent;
+      
+      &::after {
+        display: none;
+      }
+    }
+  }
+  
+  &__count {
+    font-weight: 400;
+    opacity: 0.6;
+  }
+  
+  &__search {
+    position: relative;
+    flex: 0 0 auto;
+    min-width: clamp(200px, 25vw, 300px);
+  }
+  
+  &__input {
+    width: 100%;
+    padding: clamp(10px, 1.2vw, 14px) clamp(40px, 4vw, 50px) clamp(10px, 1.2vw, 14px) clamp(16px, 2vw, 20px);
+    border: 1px solid #E5E8ED;
+    border-radius: 4px;
+    @include fluid-font(14, 16);
+    font-family: $font-family;
+    transition: border-color 0.3s ease;
+    
+    &:focus {
+      outline: none;
+      border-color: $color-red;
+    }
+    
+    &::placeholder {
+      color: $color-light-gray;
+    }
+  }
+  
+  &__icon {
+    position: absolute;
+    right: clamp(12px, 1.5vw, 16px);
+    top: 50%;
+    transform: translateY(-50%);
+    color: $color-light-gray;
+    pointer-events: none;
+  }
+}
+
+.courses {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(clamp(280px, 30vw, 380px), 1fr));
+  @include fluid-gap(20, 30);
+  margin-bottom: clamp(40px, 6vw, 60px);
+}
+
+.course-card {
+  background: $color-white;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  }
+  
+  &__image-wrapper {
+    position: relative;
+    width: 100%;
+    padding-top: 60%;
+    background-color: $color-yellow;
+    overflow: hidden;
+  }
+  
+  &__image {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: clamp(120px, 15vw, 180px);
+    height: clamp(120px, 15vw, 180px);
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: $color-yellow;
+  }
+  
+  &__content {
+    padding: clamp(16px, 2vw, 24px);
+  }
+  
+  &__category {
+    display: inline-block;
+    padding: clamp(4px, 0.5vw, 6px) clamp(10px, 1.2vw, 14px);
+    border-radius: 4px;
+    @include fluid-font(12, 14);
+    font-weight: 700;
+    margin-bottom: clamp(12px, 1.5vw, 16px);
+    
+    &_marketing {
+      background-color: rgba($color-marketing, 0.1);
+      color: $color-marketing;
+    }
+    
+    &_management {
+      background-color: rgba($color-management, 0.1);
+      color: $color-management;
+    }
+    
+    &_hr {
+      background-color: rgba($color-hr, 0.1);
+      color: $color-hr;
+    }
+    
+    &_design {
+      background-color: rgba($color-design, 0.1);
+      color: $color-design;
+    }
+    
+    &_development {
+      background-color: rgba($color-development, 0.1);
+      color: $color-development;
+    }
+  }
+  
+  &__title {
+    @include fluid-font(16, 20);
+    font-weight: 700;
+    color: $color-dark;
+    margin-bottom: clamp(12px, 1.5vw, 16px);
+    line-height: 1.4;
+    min-height: clamp(44px, 5.5vw, 56px);
+  }
+  
+  &__footer {
+    display: flex;
+    align-items: center;
+    @include fluid-gap(8, 12);
+  }
+  
+  &__price {
+    @include fluid-font(18, 24);
+    font-weight: 700;
+    color: $color-red;
+  }
+  
+  &__divider {
+    width: 1px;
+    height: clamp(16px, 2vw, 20px);
+    background-color: #E5E8ED;
+  }
+  
+  &__instructor {
+    @include fluid-font(12, 14);
+    color: $color-light-gray;
+    
+    &::before {
+      content: 'by ';
+    }
+  }
+  
+  &_hidden {
+    display: none;
+  }
+}
+
+.load-more {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(20px, 3vw, 40px);
+  
+  &__button {
+    display: flex;
+    align-items: center;
+    @include fluid-gap(8, 12);
+    background: none;
+    border: none;
+    @include fluid-font(14, 16);
+    font-weight: 700;
+    color: $color-dark;
+    cursor: pointer;
+    font-family: $font-family;
+    padding: clamp(10px, 1.2vw, 14px) clamp(20px, 2.5vw, 30px);
+    transition: all 0.3s ease;
+    
+    &:hover {
+      color: $color-red;
+      transform: translateY(-2px);
+    }
+  }
+  
+  &__icon {
+    transition: transform 0.3s ease;
+  }
+  
+  &__button:hover &__icon {
+    transform: rotate(180deg);
+  }
+  
+  &_hidden {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .filters {
+    flex-direction: column;
+    align-items: stretch;
+    
+    &__nav {
+      justify-content: center;
+    }
+    
+    &__search {
+      min-width: 100%;
+    }
+  }
+  
+  .courses {
+    grid-template-columns: 1fr;
+  }
+}
