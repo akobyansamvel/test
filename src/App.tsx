@@ -8,11 +8,9 @@ import { OrderProgressCard } from './components/OrderProgressCard';
 import { InvoiceSummaryCard } from './components/InvoiceSummaryCard';
 import { PayerDetailsCard } from './components/PayerDetailsCard';
 import { ItemsSection } from './components/ItemsSection';
-import { StatusGuideModal } from './components/StatusGuideModal';
 
 export function App() {
   const [activeStage, setActiveStage] = useState<OrderStageId>('sourcing');
-  const [isGuideOpen, setIsGuideOpen] = useState(false);
 
   const scenario = SCENARIOS[activeStage];
   const etaSummary = useMemo(
@@ -21,54 +19,36 @@ export function App() {
   );
 
   return (
-    <div className="min-h-screen bg-[#F3F4F2] text-[#1C2026]">
-      <DemoStateBar
-        activeStage={activeStage}
-        onSelectStage={setActiveStage}
-        onOpenGuide={() => setIsGuideOpen(true)}
-      />
+    <div className="min-h-screen bg-[#F2F3F5] text-[#22252A]">
+      <div className="mx-auto max-w-[1040px] space-y-4 px-4 py-6">
+        <DemoStateBar
+          activeStage={activeStage}
+          onSelectStage={setActiveStage}
+        />
 
-      <Header
-        orderNumber={baseOrder.number}
-        payerName={baseOrder.payer.name}
-        scenario={scenario}
-      />
+        <Header
+          orderNumber={baseOrder.number}
+          payerName={baseOrder.payer.name}
+          scenario={scenario}
+        />
 
-      <main className="mx-auto max-w-[1280px] space-y-4 px-4 pb-10 sm:px-6">
-        {/* Flat 5-segment progress track + status/action strip */}
         <OrderProgressCard scenario={scenario} />
 
-        {/* Classic 2-column B2B document workspace: specification left, sticky summary right */}
-        <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-[minmax(0,1fr)_336px]">
-          <div className="order-2 min-w-0 xl:order-1">
-            <ItemsSection scenario={scenario} />
-          </div>
-
-          <aside className="order-1 grid grid-cols-1 gap-4 md:grid-cols-2 xl:sticky xl:top-4 xl:order-2 xl:grid-cols-1">
-            <InvoiceSummaryCard invoice={baseOrder.invoice} scenario={scenario} />
-            <PayerDetailsCard
-              payer={baseOrder.payer}
-              orderNumber={baseOrder.number}
-              currency={baseOrder.currency}
-              etaSummary={etaSummary}
-            />
-          </aside>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <InvoiceSummaryCard invoice={baseOrder.invoice} scenario={scenario} />
+          <PayerDetailsCard
+            payer={baseOrder.payer}
+            currency={baseOrder.currency}
+            etaSummary={etaSummary}
+          />
         </div>
-      </main>
 
-      <footer className="mx-auto max-w-[1280px] px-4 pb-8 sm:px-6">
-        <div className="flex flex-col gap-1 border-t border-[#D4D8DD] pt-3 text-[12px] text-[#767E8A] sm:flex-row sm:items-center sm:justify-between">
-          <p>Прототип кабинета покупателя · Заявка №{baseOrder.number}</p>
-          <p>
-            Все реквизиты, цены и счёт ({baseOrder.invoice.number}) учебные и не предназначены для оплаты.
-          </p>
-        </div>
-      </footer>
+        <ItemsSection scenario={scenario} />
 
-      <StatusGuideModal
-        open={isGuideOpen}
-        onClose={() => setIsGuideOpen(false)}
-      />
+        <footer className="pt-2 text-center text-xs text-[#6B7280]">
+          Учебный прототип кабинета покупателя · Заявка №{baseOrder.number}. Все данные и счёт вымышленные.
+        </footer>
+      </div>
     </div>
   );
 }

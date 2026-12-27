@@ -2,77 +2,71 @@ import type { OrderPayer } from '../types/order';
 
 interface PayerDetailsCardProps {
   payer: OrderPayer;
-  orderNumber: string;
   currency: string;
   etaSummary: string | null;
 }
 
 export function PayerDetailsCard({
   payer,
-  orderNumber,
   currency,
   etaSummary,
 }: PayerDetailsCardProps) {
   return (
     <section
-      aria-label="Реквизиты покупателя и плательщика"
-      className="rounded-[4px] border border-[#D4D8DD] bg-[#FFFFFF] p-4 sm:p-5"
+      aria-label="Реквизиты плательщика"
+      className="flex h-full flex-col rounded-lg bg-[#FFFFFF] p-5"
     >
-      <div className="mb-3 flex items-baseline justify-between gap-2 border-b border-[#E6E8EC] pb-2">
-        <h2 className="text-[14px] font-bold text-[#1C2026]">
-          Покупатель и плательщик
-        </h2>
-        <span className="tabular-nums font-mono text-[11px] text-[#767E8A]">
-          №{orderNumber}
-        </span>
-      </div>
+      <h2 className="text-base font-semibold text-[#22252A]">
+        Реквизиты плательщика
+      </h2>
 
-      <p className="text-[14px] font-bold text-[#1C2026]">{payer.name}</p>
+      <dl className="mt-3 space-y-2.5 text-sm">
+        <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4">
+          <dt className="text-[#6B7280]">Организация</dt>
+          <dd className="font-semibold text-[#22252A] sm:text-right">
+            {payer.name}
+          </dd>
+        </div>
 
-      <dl className="mt-2.5 space-y-2 text-[13px]">
-        <div className="flex justify-between gap-3">
-          <dt className="text-[#767E8A]">ИНН / КПП</dt>
-          <dd className="tabular-nums text-right font-mono text-[12px] text-[#1C2026]">
+        <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4">
+          <dt className="text-[#6B7280]">ИНН / КПП</dt>
+          <dd className="tabular-nums font-mono text-[13px] text-[#22252A] sm:text-right">
             {payer.inn} / {payer.kpp}
           </dd>
         </div>
 
-        <div className="flex justify-between gap-3">
-          <dt className="shrink-0 text-[#767E8A]">Адрес</dt>
-          <dd className="text-right text-[#1C2026]">{payer.address}</dd>
+        <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4">
+          <dt className="text-[#6B7280]">Адрес</dt>
+          <dd className="text-[#22252A] sm:text-right">{payer.address}</dd>
         </div>
 
-        <div className="flex justify-between gap-3">
-          <dt className="shrink-0 text-[#767E8A]">Почта</dt>
-          <dd className="min-w-0 truncate text-right">
+        <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4">
+          <dt className="text-[#6B7280]">Email</dt>
+          <dd className="sm:text-right">
             <a
               href={`mailto:${payer.email}`}
-              className="text-[#1B6B46] underline decoration-[#1B6B46]/35 underline-offset-2 hover:text-[#145336]"
+              className="text-[#22252A] underline decoration-[#9CA3AF] underline-offset-2 hover:text-[#4B5563]"
             >
               {payer.email}
             </a>
           </dd>
         </div>
 
-        <div className="flex justify-between gap-3 border-t border-[#F0F1F3] pt-2 text-[12px]">
-          <dt className="shrink-0 text-[#767E8A]">Валюта и НДС</dt>
-          <dd className="text-right text-[#4F5660]">
-            {currency} · без отдельного НДС
-          </dd>
+        <div className="flex flex-col gap-0.5 border-t border-[#ECEEF1] pt-2.5 sm:flex-row sm:justify-between sm:gap-4">
+          <dt className="text-[#6B7280]">Валюта</dt>
+          <dd className="text-[#22252A] sm:text-right">{currency}</dd>
         </div>
 
-        <div className="flex justify-between gap-3 text-[12px]">
-          <dt className="shrink-0 text-[#767E8A]">Срок отгрузки</dt>
-          <dd className="text-right text-[#4F5660]">
-            {etaSummary ?? 'уточняется'}
+        <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4">
+          <dt className="text-[#6B7280]">Сроки отгрузки</dt>
+          <dd className="text-[#22252A] sm:text-right">
+            {etaSummary ?? 'уточняются'}
           </dd>
         </div>
       </dl>
 
       {payer.isFictional && (
-        <p className="mt-3 border-t border-[#E6E8EC] pt-2.5 text-[11px] leading-relaxed text-[#767E8A]">
-          {payer.note}
-        </p>
+        <p className="mt-auto pt-4 text-xs text-[#6B7280]">{payer.note}</p>
       )}
     </section>
   );
