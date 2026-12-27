@@ -1,4 +1,3 @@
-import { Info, Layers } from 'lucide-react';
 import { ORDER_STAGES_ORDER, SCENARIOS } from '../data/scenarios';
 import type { OrderStageId } from '../types/order';
 
@@ -14,27 +13,25 @@ export function DemoStateBar({
   onOpenGuide,
 }: DemoStateBarProps) {
   return (
-    <div className="border-b border-[#E4E7EC] bg-[#101828] text-white">
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-2.5 px-4 py-2.5 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:gap-4 lg:py-2">
+    <div className="border-b border-[#D5D3CB] bg-[#E9E8E3] text-[#2B2F36]">
+      <div className="mx-auto flex max-w-[1280px] flex-col gap-2 px-4 py-2 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:gap-4 lg:py-0">
         <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-xs font-medium text-slate-300">
-            <Layers className="h-3.5 w-3.5 shrink-0 text-blue-400" aria-hidden="true" />
-            <span>Демо-переключатель состояний</span>
-          </div>
+          <span className="shrink-0 text-[12px] font-bold text-[#4F5660]">
+            Прототип · Этап заявки:
+          </span>
 
           <button
             type="button"
             onClick={onOpenGuide}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-slate-700 bg-slate-800/80 px-2.5 py-1 text-xs font-medium text-slate-200 transition hover:border-slate-500 hover:bg-slate-700 hover:text-white lg:hidden"
+            className="shrink-0 text-[12px] text-[#1B6B46] underline decoration-[#1B6B46]/40 underline-offset-2 hover:text-[#145336] lg:hidden"
           >
-            <Info className="h-3.5 w-3.5 text-blue-300" aria-hidden="true" />
-            <span>О статусах</span>
+            Справка по статусам
           </button>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 items-center gap-4">
           <div
-            className="no-scrollbar flex flex-1 items-center gap-1.5 overflow-x-auto pb-0.5 lg:flex-initial lg:pb-0"
+            className="no-scrollbar flex flex-1 items-center gap-1 overflow-x-auto lg:flex-initial"
             role="tablist"
             aria-label="Состояния обработки заявки для демонстрации"
           >
@@ -48,22 +45,16 @@ export function DemoStateBar({
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => onSelectStage(stageId)}
-                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition ${
+                  className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 px-2.5 py-2 text-[12px] transition ${
                     isActive
-                      ? 'bg-white text-[#101828] shadow-sm'
-                      : 'text-slate-300 hover:bg-white/10 hover:text-white'
+                      ? 'border-[#1B6B46] bg-[#FFFFFF] font-bold text-[#1C2026]'
+                      : 'border-transparent text-[#4F5660] hover:bg-[#DFDDD6] hover:text-[#1C2026]'
                   }`}
                 >
                   <span>{scenario.demoTabLabel}</span>
                   {scenario.isSourceData && (
-                    <span
-                      className={`hidden rounded px-1.5 py-0.5 text-[10px] font-semibold leading-none sm:inline-block ${
-                        isActive
-                          ? 'bg-blue-50 text-[#1D4ED8]'
-                          : 'bg-blue-500/20 text-blue-200'
-                      }`}
-                    >
-                      исходные
+                    <span className="font-mono text-[11px] font-normal text-[#767E8A]">
+                      (json)
                     </span>
                   )}
                 </button>
@@ -74,10 +65,9 @@ export function DemoStateBar({
           <button
             type="button"
             onClick={onOpenGuide}
-            className="hidden shrink-0 items-center gap-1.5 rounded-md border border-slate-700 bg-slate-800/80 px-2.5 py-1.5 text-xs font-medium text-slate-200 transition hover:border-slate-500 hover:bg-slate-700 hover:text-white lg:inline-flex"
+            className="hidden shrink-0 whitespace-nowrap py-2 text-[12px] text-[#1B6B46] underline decoration-[#1B6B46]/40 underline-offset-2 hover:text-[#145336] lg:inline-block"
           >
-            <Info className="h-3.5 w-3.5 text-blue-300" aria-hidden="true" />
-            <span>О модели статусов</span>
+            Справка по статусам
           </button>
         </div>
       </div>

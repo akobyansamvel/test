@@ -21,7 +21,7 @@ export function App() {
   );
 
   return (
-    <div className="min-h-screen bg-[#F6F7F9] text-[#101828]">
+    <div className="min-h-screen bg-[#F3F4F2] text-[#1C2026]">
       <DemoStateBar
         activeStage={activeStage}
         onSelectStage={setActiveStage}
@@ -34,36 +34,33 @@ export function App() {
         scenario={scenario}
       />
 
-      <main className="mx-auto max-w-[1200px] space-y-5 px-4 py-6 sm:px-6 sm:py-7">
-        {/* Progress tracker & buyer-facing explanation */}
+      <main className="mx-auto max-w-[1280px] space-y-4 px-4 pb-10 sm:px-6">
+        {/* Flat 5-segment progress track + status/action strip */}
         <OrderProgressCard scenario={scenario} />
 
-        {/* Key summary grid: Invoice & total + Payer details */}
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <InvoiceSummaryCard invoice={baseOrder.invoice} scenario={scenario} />
+        {/* Classic 2-column B2B document workspace: specification left, sticky summary right */}
+        <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-[minmax(0,1fr)_336px]">
+          <div className="order-2 min-w-0 xl:order-1">
+            <ItemsSection scenario={scenario} />
           </div>
-          <div className="lg:col-span-5">
+
+          <aside className="order-1 grid grid-cols-1 gap-4 md:grid-cols-2 xl:sticky xl:top-4 xl:order-2 xl:grid-cols-1">
+            <InvoiceSummaryCard invoice={baseOrder.invoice} scenario={scenario} />
             <PayerDetailsCard
               payer={baseOrder.payer}
               orderNumber={baseOrder.number}
               currency={baseOrder.currency}
               etaSummary={etaSummary}
             />
-          </div>
+          </aside>
         </div>
-
-        {/* Order items table / mobile cards */}
-        <ItemsSection scenario={scenario} />
       </main>
 
-      <footer className="mx-auto max-w-[1200px] px-4 pb-8 pt-2 sm:px-6">
-        <div className="flex flex-col gap-2 border-t border-[#E4E7EC] pt-4 text-xs text-[#667085] sm:flex-row sm:items-center sm:justify-between">
+      <footer className="mx-auto max-w-[1280px] px-4 pb-8 sm:px-6">
+        <div className="flex flex-col gap-1 border-t border-[#D4D8DD] pt-3 text-[12px] text-[#767E8A] sm:flex-row sm:items-center sm:justify-between">
+          <p>Прототип кабинета покупателя · Заявка №{baseOrder.number}</p>
           <p>
-            Демо-прототип кабинета покупателя · Заявка №{baseOrder.number}
-          </p>
-          <p>
-            Все реквизиты, цены и счёт ({baseOrder.invoice.number}) учебные и не предназначены для реальной оплаты.
+            Все реквизиты, цены и счёт ({baseOrder.invoice.number}) учебные и не предназначены для оплаты.
           </p>
         </div>
       </footer>
